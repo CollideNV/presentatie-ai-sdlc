@@ -846,6 +846,14 @@ export default function Presentation() {
               ))}
             </div>
           </Appear>
+          <Appear>
+            <div style={{ display: 'flex', gap: 16, alignItems: 'flex-start', marginTop: 28, paddingLeft: 16, borderLeft: `3px solid ${TEAL}` }}>
+              <p style={{ color: NAVY, fontSize: '1.05rem', lineHeight: 1.55, margin: 0, fontFamily: 'Inter, sans-serif' }}>
+                <strong>Genoeg voor een eenvoudig project.</strong>{' '}
+                <span style={{ color: SLATE }}>Maar hoe groter en complexer het project, hoe minder het harnas alleen volstaat.</span>
+              </p>
+            </div>
+          </Appear>
         </div>
         <Notes>
           <em>[Berten]</em><br/><br/>
@@ -855,7 +863,8 @@ export default function Presentation() {
           <em>[Klik 3]</em> "Vandaag werken we altijd met een coding harnas, zoals Claude Code. Dat leest de codebase, voert commando's uit, draait de tests en volgt de regels die we in het project vastleggen."<br/><br/>
           "Gewone Claude versus Claude Code: hetzelfde model, maar een enorm verschil in resultaat. Alles wat we vandaag tonen, vertrekt van dat harnas."<br/><br/>
           <em>[Klik 4]</em> "Er zijn er intussen een aantal bekend op de markt: Claude Code, OpenAI Codex, Cursor, GitHub Copilot, Gemini CLI. Welke je kiest is minder belangrijk dan dát je er een gebruikt."<br/><br/>
-          <em>Overgang:</em> "Maar een harnas alleen is niet genoeg. Daarbovenop komen onze eigen toevoegingen."
+          <em>[Klik 5]</em> "Voor een heel eenvoudig project is zo'n harnas genoeg guardrail. Maar zodra het project groeit — meer domeinen, meer integraties, meer mensen, een architectuur die je wil bewaken — wordt het lastig. Dan begint het harnas zelf keuzes te maken die wij hadden moeten maken."<br/><br/>
+          <em>Overgang:</em> "Daarom komen er bovenop het harnas onze eigen toevoegingen."
         </Notes>
       </Slide>
 
