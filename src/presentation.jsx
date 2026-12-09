@@ -646,51 +646,6 @@ export default function Presentation() {
         </Notes>
       </Slide>
 
-      {/* ── 2a. Drie stappen: manueel → LLM → coding harnas ─────────── */}
-      <Slide style={{ padding: 0, backgroundColor: BG }}>
-        <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', justifyContent: 'center', padding: '52px 80px', boxSizing: 'border-box' }}>
-          <p style={{ color: MUTED, fontSize: '0.65rem', letterSpacing: '0.2em', textTransform: 'uppercase', fontWeight: 700, margin: '0 0 16px', fontFamily: 'Inter, sans-serif' }}>
-            Hoe we met AI werken
-          </p>
-          <h2 style={{ color: NAVY, fontSize: '2.8rem', fontWeight: 900, lineHeight: 1.1, margin: '0 0 40px', fontFamily: 'Inter, sans-serif' }}>
-            Altijd met een <G>harnas</G>.
-          </h2>
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1.25fr', gap: 20, alignItems: 'stretch' }}>
-            {[
-              { n: '01', title: 'We deden alles manueel', body: 'Analyse, code, tests en review: alles van de hand van de developer.' },
-              { n: '02', title: 'We vroegen het aan een LLM', body: 'Een vraag in een chatvenster, een antwoord terug. Zonder onze codebase, zonder onze regels. Wij copy-pasten.' },
-              { n: '03', title: 'We gebruiken een coding harnas', body: 'Claude Code leest de codebase, voert commando’s uit, draait de tests en volgt de afspraken van het project.', highlight: true },
-            ].map((s) => (
-              <Appear key={s.n}>
-                <div style={{
-                  height: '100%', boxSizing: 'border-box', padding: '28px 28px 32px', borderRadius: 12,
-                  background: s.highlight ? NAVY : WHITE,
-                  border: s.highlight ? `1px solid ${TEAL}55` : `1px solid ${SLATE}22`,
-                  boxShadow: s.highlight ? `0 12px 32px ${NAVY}33` : 'none',
-                  display: 'flex', flexDirection: 'column', gap: 12,
-                }}>
-                  <span style={{ fontSize: '2rem', fontWeight: 900, lineHeight: 1, fontFamily: 'Inter, sans-serif', color: s.highlight ? TEAL : `${SLATE}55` }}>{s.n}</span>
-                  <p style={{ color: s.highlight ? WHITE : NAVY, fontSize: '1.15rem', fontWeight: 800, lineHeight: 1.25, margin: 0, fontFamily: 'Inter, sans-serif' }}>{s.title}</p>
-                  <p style={{ color: s.highlight ? `${WHITE}BB` : SLATE, fontSize: '0.88rem', lineHeight: 1.6, margin: 0, fontFamily: 'Inter, sans-serif' }}>{s.body}</p>
-                  {s.highlight && (
-                    <p style={{ color: TEAL, fontSize: '0.62rem', letterSpacing: '0.2em', textTransform: 'uppercase', fontWeight: 700, margin: 'auto 0 0', paddingTop: 8, fontFamily: 'Inter, sans-serif' }}>
-                      Claude → Claude Code: een enorm verschil
-                    </p>
-                  )}
-                </div>
-              </Appear>
-            ))}
-          </div>
-        </div>
-        <Notes>
-          <em>[Berten]</em><br/><br/>
-          <em>[Klik 1]</em> "Eerst deden we alles manueel. Analyse, code, tests, review: de developer deed het allemaal zelf."<br/><br/>
-          <em>[Klik 2]</em> "Daarna begonnen we vragen te stellen aan een LLM. Handig, maar het model ziet je project niet. Het kent je codebase niet, je architectuur niet, je afspraken niet. Wij kopieerden het antwoord en moesten zelf zien dat het paste."<br/><br/>
-          <em>[Klik 3]</em> "Vandaag werken we altijd met een coding harnas, zoals Claude Code. Dat leest de codebase, voert commando's uit, draait de tests en volgt de regels die we in het project vastleggen."<br/><br/>
-          "Gewone Claude versus Claude Code: hetzelfde model, maar een enorm verschil in resultaat. Alles wat we vandaag tonen, vertrekt van dat harnas."
-        </Notes>
-      </Slide>
-
       {/* ── 2b. LinkedIn post ───────────────────────────────────────── */}
       <Slide style={{ padding: 0, backgroundColor: '#F3F2EF' }}>
         <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
@@ -841,10 +796,68 @@ export default function Presentation() {
           "Een LLM genereert code of tekst omdat dat volgens zijn model het meest waarschijnlijke vervolg is — niet omdat ons project dat nodig heeft. Laten we het gewoon zijn ding doen, dan vult het elke leegte zelf in: het kiest een architectuur, verzint data die uit de database had moeten komen, en bouwt verder dan de scope."<br/><br/>
           "Het is dus aan ons om GenAI voor ons te laten werken — niet omgekeerd. Dat betekent: duidelijke richtlijnen meegeven waaraan het resultaat moet voldoen. Welke architectuur volgen we? Waar komt de data vandaan? Wat valt binnen de scope, en wat niet?"<br/><br/>
           "Guardrails zijn geen beperking — ze zijn de voorwaarde om AI nuttig te laten zijn."<br/><br/>
-          <em>Overgang:</em> "En het goede nieuws: die guardrails hoeven we niet uit het niets te bedenken."
+          <em>Overgang:</em> "Welke guardrails hebben we dan toegevoegd?"
         </Notes>
       </Slide>
 
+
+      {/* ── 3c. Guardrail 1: een coding harnas ──────────────────────── */}
+      <Slide style={{ padding: 0, backgroundColor: BG }}>
+        <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', justifyContent: 'center', padding: '52px 80px', boxSizing: 'border-box' }}>
+          <p style={{ color: MUTED, fontSize: '0.65rem', letterSpacing: '0.2em', textTransform: 'uppercase', fontWeight: 700, margin: '0 0 16px', fontFamily: 'Inter, sans-serif' }}>
+            Guardrail 1
+          </p>
+          <h2 style={{ color: NAVY, fontSize: '2.8rem', fontWeight: 900, lineHeight: 1.1, margin: '0 0 40px', fontFamily: 'Inter, sans-serif' }}>
+            Een coding <G>harnas</G>.
+          </h2>
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1.25fr', gap: 20, alignItems: 'stretch' }}>
+            {[
+              { n: '01', title: 'We deden alles manueel', body: 'Analyse, code, tests en review: alles van de hand van de developer.' },
+              { n: '02', title: 'We vroegen het aan een LLM', body: 'Een vraag in een chatvenster, een antwoord terug. Zonder onze codebase, zonder onze regels. Wij copy-pasten.' },
+              { n: '03', title: 'We gebruiken een coding harnas', body: 'Claude Code leest de codebase, voert commando’s uit, draait de tests en volgt de afspraken van het project.', highlight: true },
+            ].map((s) => (
+              <Appear key={s.n}>
+                <div style={{
+                  height: '100%', boxSizing: 'border-box', padding: '28px 28px 32px', borderRadius: 12,
+                  background: s.highlight ? NAVY : WHITE,
+                  border: s.highlight ? `1px solid ${TEAL}55` : `1px solid ${SLATE}22`,
+                  boxShadow: s.highlight ? `0 12px 32px ${NAVY}33` : 'none',
+                  display: 'flex', flexDirection: 'column', gap: 12,
+                }}>
+                  <span style={{ fontSize: '2rem', fontWeight: 900, lineHeight: 1, fontFamily: 'Inter, sans-serif', color: s.highlight ? TEAL : `${SLATE}55` }}>{s.n}</span>
+                  <p style={{ color: s.highlight ? WHITE : NAVY, fontSize: '1.15rem', fontWeight: 800, lineHeight: 1.25, margin: 0, fontFamily: 'Inter, sans-serif' }}>{s.title}</p>
+                  <p style={{ color: s.highlight ? `${WHITE}BB` : SLATE, fontSize: '0.88rem', lineHeight: 1.6, margin: 0, fontFamily: 'Inter, sans-serif' }}>{s.body}</p>
+                  {s.highlight && (
+                    <p style={{ color: TEAL, fontSize: '0.62rem', letterSpacing: '0.2em', textTransform: 'uppercase', fontWeight: 700, margin: 'auto 0 0', paddingTop: 8, fontFamily: 'Inter, sans-serif' }}>
+                      Claude → Claude Code: een enorm verschil
+                    </p>
+                  )}
+                </div>
+              </Appear>
+            ))}
+          </div>
+          <Appear>
+            <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: 10, marginTop: 28 }}>
+              <span style={{ color: MUTED, fontSize: '0.65rem', letterSpacing: '0.2em', textTransform: 'uppercase', fontWeight: 700, marginRight: 6, fontFamily: 'Inter, sans-serif' }}>
+                Bekend op de markt
+              </span>
+              {['Claude Code', 'OpenAI Codex', 'Cursor', 'GitHub Copilot', 'Gemini CLI'].map((h) => (
+                <span key={h} style={{ color: NAVY, fontSize: '0.82rem', fontWeight: 600, padding: '6px 14px', borderRadius: 999, background: WHITE, border: `1px solid ${SLATE}22`, fontFamily: 'Inter, sans-serif' }}>{h}</span>
+              ))}
+            </div>
+          </Appear>
+        </div>
+        <Notes>
+          <em>[Berten]</em><br/><br/>
+          "De eerste guardrail die we toegevoegd hebben: een coding harnas. Om te tonen waarom, even terug in de tijd."<br/><br/>
+          <em>[Klik 1]</em> "Eerst deden we alles manueel. Analyse, code, tests, review: de developer deed het allemaal zelf."<br/><br/>
+          <em>[Klik 2]</em> "Daarna begonnen we vragen te stellen aan een LLM. Handig, maar het model ziet je project niet. Het kent je codebase niet, je architectuur niet, je afspraken niet. Wij kopieerden het antwoord en moesten zelf zien dat het paste."<br/><br/>
+          <em>[Klik 3]</em> "Vandaag werken we altijd met een coding harnas, zoals Claude Code. Dat leest de codebase, voert commando's uit, draait de tests en volgt de regels die we in het project vastleggen."<br/><br/>
+          "Gewone Claude versus Claude Code: hetzelfde model, maar een enorm verschil in resultaat. Alles wat we vandaag tonen, vertrekt van dat harnas."<br/><br/>
+          <em>[Klik 4]</em> "Er zijn er intussen een aantal bekend op de markt: Claude Code, OpenAI Codex, Cursor, GitHub Copilot, Gemini CLI. Welke je kiest is minder belangrijk dan dát je er een gebruikt."<br/><br/>
+          <em>Overgang:</em> "Maar een harnas alleen is niet genoeg. Daarbovenop komen onze eigen toevoegingen."
+        </Notes>
+      </Slide>
 
       {/* ── 4. Het antwoord lag er al — full dark statement ─────────── */}
       <Slide style={{ padding: 0, backgroundColor: NAVY }}>
@@ -895,7 +908,7 @@ export default function Presentation() {
         </div>
         <Notes>
           <em>[Rubin]</em><br/><br/>
-          "Na dat experiment stonden we voor een keuze: doorgaan met vibe coding, of teruggaan naar hoe we altijd hebben gewerkt. Maar er is een derde weg."<br/><br/>
+          "Het harnas is de basis. Daarbovenop komen onze eigen toevoegingen — en die hoefden we niet uit het niets te bedenken."<br/><br/>
           "De structuur die wij als IT-sector de afgelopen vijfendertig jaar hebben opgebouwd — requirements begrijpen, architectuur nadenken, testen, gestructureerd opleveren — die verdwijnt niet. Die wordt het stuur waarmee we AI aansturen."<br/><br/>
           "Snelheid van AI, gecombineerd met structuur die we al kennen. Dat is geen compromis — dat is het beste van beide werelden."
         </Notes>
