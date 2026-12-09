@@ -801,64 +801,51 @@ export default function Presentation() {
       </Slide>
 
 
-      {/* ── 3c. Guardrail 1: een harnas ────────────────────────────────── */}
+      {/* ── 3c. Gebruik een harnas ──────────────────────────────────── */}
       <Slide style={{ padding: 0, backgroundColor: BG }}>
         <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', justifyContent: 'center', padding: '52px 80px', boxSizing: 'border-box' }}>
           <p style={{ color: MUTED, fontSize: '0.65rem', letterSpacing: '0.2em', textTransform: 'uppercase', fontWeight: 700, margin: '0 0 16px', fontFamily: 'Inter, sans-serif' }}>
-            Guardrail 1
+            Guardrails
           </p>
           <h2 style={{ color: NAVY, fontSize: '2.8rem', fontWeight: 900, lineHeight: 1.1, margin: '0 0 14px', fontFamily: 'Inter, sans-serif' }}>
-            Een <G>harnas</G>.
+            Gebruik een <G>harnas</G>.
           </h2>
-          <p style={{ color: SLATE, fontSize: '1rem', lineHeight: 1.6, margin: '0 0 28px', fontFamily: 'Inter, sans-serif', maxWidth: '92%' }}>
-            Een verzameling instructies die je aan een LLM meegeeft, geoptimaliseerd voor één vakgebied. In ons geval: software-ontwikkeling.
+          <p style={{ color: SLATE, fontSize: '1rem', lineHeight: 1.6, margin: '0 0 32px', fontFamily: 'Inter, sans-serif', maxWidth: '92%' }}>
+            Een verzameling instructies die je aan een LLM meegeeft, geoptimaliseerd voor één vakgebied. Zo'n harnassen bestaan intussen voor veel sectoren.
           </p>
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1.25fr', gap: 20, alignItems: 'stretch' }}>
-            {[
-              { n: '01', title: 'We deden alles manueel', body: 'Analyse, code, tests en review: alles van de hand van de developer.' },
-              { n: '02', title: 'We vroegen het aan een LLM', body: 'Een vraag in een chatvenster, een antwoord terug. Zonder onze codebase, zonder onze regels. Wij copy-pasten.' },
-              { n: '03', title: 'We gebruiken een coding harnas', body: 'Claude Code leest de codebase, voert commando’s uit, draait de tests en volgt de afspraken van het project.', highlight: true },
-            ].map((s) => (
-              <Appear key={s.n}>
-                <div style={{
-                  height: '100%', boxSizing: 'border-box', padding: '28px 28px 32px', borderRadius: 12,
-                  background: s.highlight ? NAVY : WHITE,
-                  border: s.highlight ? `1px solid ${TEAL}55` : `1px solid ${SLATE}22`,
-                  boxShadow: s.highlight ? `0 12px 32px ${NAVY}33` : 'none',
-                  display: 'flex', flexDirection: 'column', gap: 12,
-                }}>
-                  <span style={{ fontSize: '2rem', fontWeight: 900, lineHeight: 1, fontFamily: 'Inter, sans-serif', color: s.highlight ? TEAL : `${SLATE}55` }}>{s.n}</span>
-                  <p style={{ color: s.highlight ? WHITE : NAVY, fontSize: '1.15rem', fontWeight: 800, lineHeight: 1.25, margin: 0, fontFamily: 'Inter, sans-serif' }}>{s.title}</p>
-                  <p style={{ color: s.highlight ? `${WHITE}BB` : SLATE, fontSize: '0.88rem', lineHeight: 1.6, margin: 0, fontFamily: 'Inter, sans-serif' }}>{s.body}</p>
-                  {s.highlight && (
-                    <p style={{ color: TEAL, fontSize: '0.62rem', letterSpacing: '0.2em', textTransform: 'uppercase', fontWeight: 700, margin: 'auto 0 0', paddingTop: 8, fontFamily: 'Inter, sans-serif' }}>
-                      Claude → Claude Code: een enorm verschil
-                    </p>
-                  )}
-                </div>
-              </Appear>
-            ))}
-          </div>
+
           <Appear>
-            <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: 10, marginTop: 28 }}>
-              <span style={{ color: MUTED, fontSize: '0.65rem', letterSpacing: '0.2em', textTransform: 'uppercase', fontWeight: 700, marginRight: 6, fontFamily: 'Inter, sans-serif' }}>
-                Bekend op de markt
-              </span>
-              {['Claude Code', 'OpenAI Codex', 'Cursor', 'GitHub Copilot', 'Gemini CLI'].map((h) => (
-                <span key={h} style={{ color: NAVY, fontSize: '0.82rem', fontWeight: 600, padding: '6px 14px', borderRadius: 999, background: WHITE, border: `1px solid ${SLATE}22`, fontFamily: 'Inter, sans-serif' }}>{h}</span>
-              ))}
-            </div>
-            <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: 10, marginTop: 10 }}>
-              <span style={{ color: MUTED, fontSize: '0.65rem', letterSpacing: '0.2em', textTransform: 'uppercase', fontWeight: 700, marginRight: 6, fontFamily: 'Inter, sans-serif' }}>
-                Ook in andere vakgebieden
-              </span>
-              {['Juridisch harnas', 'Sales harnas'].map((h) => (
-                <span key={h} style={{ color: SLATE, fontSize: '0.82rem', fontWeight: 600, padding: '6px 14px', borderRadius: 999, border: `1px dashed ${SLATE}44`, fontFamily: 'Inter, sans-serif' }}>{h}</span>
-              ))}
+            <div style={{ padding: '24px 28px', borderRadius: 12, background: NAVY, border: `1px solid ${TEAL}55`, boxShadow: `0 12px 32px ${NAVY}33` }}>
+              <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 16, marginBottom: 14 }}>
+                <p style={{ color: WHITE, fontSize: '1.15rem', fontWeight: 800, margin: 0, fontFamily: 'Inter, sans-serif' }}>
+                  Software-ontwikkeling <span style={{ color: TEAL, fontWeight: 600, fontSize: '0.85rem' }}>· ons vakgebied</span>
+                </p>
+                <p style={{ color: TEAL, fontSize: '0.62rem', letterSpacing: '0.2em', textTransform: 'uppercase', fontWeight: 700, margin: 0, fontFamily: 'Inter, sans-serif' }}>
+                  Claude → Claude Code: een enorm verschil
+                </p>
+              </div>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+                {['Claude Code', 'OpenAI Codex', 'Cursor', 'GitHub Copilot', 'Gemini CLI'].map((h) => (
+                  <span key={h} style={{ color: WHITE, fontSize: '0.82rem', fontWeight: 600, padding: '6px 14px', borderRadius: 999, background: `${WHITE}10`, border: `1px solid ${WHITE}22`, fontFamily: 'Inter, sans-serif' }}>{h}</span>
+                ))}
+              </div>
             </div>
           </Appear>
+
           <Appear>
-            <div style={{ display: 'flex', gap: 16, alignItems: 'flex-start', marginTop: 28, paddingLeft: 16, borderLeft: `3px solid ${TEAL}` }}>
+            <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: 10, marginTop: 20 }}>
+              <span style={{ color: MUTED, fontSize: '0.65rem', letterSpacing: '0.2em', textTransform: 'uppercase', fontWeight: 700, marginRight: 6, fontFamily: 'Inter, sans-serif' }}>
+                Maar ook voor
+              </span>
+              {['Juridisch', 'Sales', 'Marketing', 'Finance', 'HR', 'Klantendienst'].map((h) => (
+                <span key={h} style={{ color: NAVY, fontSize: '0.82rem', fontWeight: 600, padding: '6px 14px', borderRadius: 999, background: WHITE, border: `1px solid ${SLATE}22`, fontFamily: 'Inter, sans-serif' }}>{h}</span>
+              ))}
+              <span style={{ color: MUTED, fontSize: '0.82rem', fontFamily: 'Inter, sans-serif' }}>…</span>
+            </div>
+          </Appear>
+
+          <Appear>
+            <div style={{ display: 'flex', gap: 16, alignItems: 'flex-start', marginTop: 32, paddingLeft: 16, borderLeft: `3px solid ${TEAL}` }}>
               <p style={{ color: NAVY, fontSize: '1.05rem', lineHeight: 1.55, margin: 0, fontFamily: 'Inter, sans-serif' }}>
                 <strong>Genoeg voor een eenvoudig project.</strong>{' '}
                 <span style={{ color: SLATE }}>Maar hoe groter en complexer het project, hoe minder het harnas alleen volstaat.</span>
@@ -868,15 +855,11 @@ export default function Presentation() {
         </div>
         <Notes>
           <em>[Berten]</em><br/><br/>
-          "De eerste guardrail die we toegevoegd hebben: een harnas. Een harnas is een verzameling instructies die je aan een LLM meegeeft, geoptimaliseerd voor één vakgebied. In ons geval software-ontwikkeling — dus spreken we van een coding harnas."<br/><br/>
-          "Om te tonen waarom dat zo'n verschil maakt, even terug in de tijd."<br/><br/>
-          <em>[Klik 1]</em> "Eerst deden we alles manueel. Analyse, code, tests, review: de developer deed het allemaal zelf."<br/><br/>
-          <em>[Klik 2]</em> "Daarna begonnen we vragen te stellen aan een LLM. Handig, maar het model ziet je project niet. Het kent je codebase niet, je architectuur niet, je afspraken niet. Wij kopieerden het antwoord en moesten zelf zien dat het paste."<br/><br/>
-          <em>[Klik 3]</em> "Vandaag werken we altijd met een coding harnas, zoals Claude Code. Dat leest de codebase, voert commando's uit, draait de tests en volgt de regels die we in het project vastleggen."<br/><br/>
-          "Gewone Claude versus Claude Code: hetzelfde model, maar een enorm verschil in resultaat. Alles wat we vandaag tonen, vertrekt van dat harnas."<br/><br/>
-          <em>[Klik 4]</em> "Er zijn er intussen een aantal bekend op de markt: Claude Code, OpenAI Codex, Cursor, GitHub Copilot, Gemini CLI. Welke je kiest is minder belangrijk dan dát je er een gebruikt."<br/><br/>
-          "En het idee is niet beperkt tot software. Hetzelfde principe zie je opduiken in andere vakgebieden: een juridisch harnas, een sales harnas. Telkens dezelfde LLM, met instructies die passen bij het vak."<br/><br/>
-          <em>[Klik 5]</em> "Voor een heel eenvoudig project is zo'n harnas genoeg guardrail. Maar zodra het project groeit — meer domeinen, meer integraties, meer mensen, een architectuur die je wil bewaken — wordt het lastig. Dan begint het harnas zelf keuzes te maken die wij hadden moeten maken."<br/><br/>
+          "De eerste guardrail die we toegevoegd hebben: gebruik een harnas. Een harnas is een verzameling instructies die je aan een LLM meegeeft, geoptimaliseerd voor één vakgebied."<br/><br/>
+          <em>[Klik 1]</em> "Voor software-ontwikkeling zijn er intussen een aantal bekend: Claude Code, OpenAI Codex, Cursor, GitHub Copilot, Gemini CLI. Zo'n coding harnas leest je codebase, voert commando's uit, draait de tests en volgt de regels die je in het project vastlegt."<br/><br/>
+          "Gewone Claude versus Claude Code: hetzelfde model, maar een enorm verschil in resultaat. Welk harnas je kiest is minder belangrijk dan dát je er een gebruikt."<br/><br/>
+          <em>[Klik 2]</em> "En dat is niet beperkt tot software. Zo'n harnassen bestaan voor veel sectoren: juridisch, sales, marketing, finance, HR, klantendienst. Telkens dezelfde LLM, met instructies die passen bij het vak."<br/><br/>
+          <em>[Klik 3]</em> "Voor een heel eenvoudig project is zo'n harnas genoeg guardrail. Maar zodra het project groeit — meer domeinen, meer integraties, meer mensen, een architectuur die je wil bewaken — wordt het lastig. Dan begint het harnas zelf keuzes te maken die wij hadden moeten maken."<br/><br/>
           <em>Overgang:</em> "Daarom komen er bovenop het harnas onze eigen toevoegingen."
         </Notes>
       </Slide>
