@@ -811,7 +811,7 @@ export default function Presentation() {
             Gebruik een <G>harnas</G>.
           </h2>
           <p style={{ color: SLATE, fontSize: '1rem', lineHeight: 1.6, margin: '0 0 32px', fontFamily: 'Inter, sans-serif', maxWidth: '92%' }}>
-            Een verzameling instructies die je aan een LLM meegeeft, geoptimaliseerd voor één vakgebied. Zo'n harnassen bestaan intussen voor veel sectoren.
+            Een harnas bevat een verzameling instructies die je aan een LLM meegeeft, geoptimaliseerd voor één vakgebied. Zo'n harnassen bestaan intussen voor veel sectoren.
           </p>
 
           <Appear>
@@ -849,13 +849,14 @@ export default function Presentation() {
               <p style={{ color: NAVY, fontSize: '1.05rem', lineHeight: 1.55, margin: 0, fontFamily: 'Inter, sans-serif' }}>
                 <strong>Genoeg voor een eenvoudig project.</strong>{' '}
                 <span style={{ color: SLATE }}>Maar hoe groter en complexer het project, hoe minder het harnas alleen volstaat.</span>
+                <span style={{ display: 'block', marginTop: 8, color: SLATE }}>Door het harnas te combineren met processen en best practices vanuit onze expertise, maken we van onze agents echt team players.</span>
               </p>
             </div>
           </Appear>
         </div>
         <Notes>
           <em>[Berten]</em><br/><br/>
-          "De eerste guardrail die we toegevoegd hebben: gebruik een harnas. Een harnas is een verzameling instructies die je aan een LLM meegeeft, geoptimaliseerd voor één vakgebied."<br/><br/>
+          "De eerste guardrail die we toegevoegd hebben: gebruik een harnas. Een harnas bevat een verzameling instructies die je aan een LLM meegeeft, geoptimaliseerd voor één vakgebied."<br/><br/>
           <em>[Klik 1]</em> "Voor software-ontwikkeling zijn er intussen een aantal bekend: Claude Code, OpenAI Codex, Cursor, GitHub Copilot, Gemini CLI. Zo'n coding harnas leest je codebase, voert commando's uit, draait de tests en volgt de regels die je in het project vastlegt."<br/><br/>
           "Gewone Claude versus Claude Code: hetzelfde model, maar een enorm verschil in resultaat. Welk harnas je kiest is minder belangrijk dan dát je er een gebruikt."<br/><br/>
           <em>[Klik 2]</em> "En dat is niet beperkt tot software. Zo'n harnassen bestaan voor veel sectoren: juridisch, sales, marketing, finance, HR, klantendienst. Telkens dezelfde LLM, met instructies die passen bij het vak."<br/><br/>
@@ -881,7 +882,7 @@ export default function Presentation() {
             </p>
 
             <h2 style={{ color: WHITE, fontSize: '3rem', fontWeight: 900, lineHeight: 1.1, margin: '0 0 32px', fontFamily: 'Inter, sans-serif' }}>
-              Het antwoord<br />lag er al.
+              De expertise<br />ligt er al.
             </h2>
 
             <p style={{ color: `${WHITE}88`, fontSize: '1.05rem', lineHeight: 1.8, margin: '0 0 48px', fontFamily: 'Inter, sans-serif' }}>
